@@ -1,0 +1,21 @@
+{
+	"name": "pi-vcc-pi-roam",
+	"version": "0.1.0",
+	"description": "pi-vcc compaction face for Pi Roam",
+	"type": "module",
+	"engines": {
+		"node": ">=26.3.1"
+	},
+	"peerDependencies": {
+		"@earendil-works/p4": "^1.10.0"
+	},
+	"peerDependenciesMeta": {
+		"@earendil-works/p4": {
+			"optional": true
+		}
+	},
+	"scripts": {
+		"check": "tsc -p . --noEmit",
+		"test": "node --disable-warning=ExperimentalWarning --import ./test/ts-extensions.ts --import @earendil-works/p4/v1/testing/register --test \"test/*.test.ts\""
+	}
+}

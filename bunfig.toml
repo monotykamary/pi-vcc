@@ -1,3 +1,8 @@
 # Pi 0.85 imports pi-server from coding-agent paths without declaring it.
 [install]
 linker = "hoisted"
+
+# The plugin folder is its own artifact with its own runner (node --test);
+# p4's harness register needs Node internals bun does not shim.
+[test]
+pathIgnorePatterns = ["pi-roam/**"]
