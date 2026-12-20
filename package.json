@@ -41,5 +41,10 @@
     "extensions": [
       "./index.ts"
     ]
+  },
+  "chord": {
+    "plugins": [
+      "pi-roam"
+    ]
   }
 }

@@ -5,5 +5,8 @@
     "__tests__/**/*.test.ts",
     "scripts/**/*.ts",
     "stress-*.ts"
+  ],
+  "ignore": [
+    "pi-roam/**"
   ]
 }

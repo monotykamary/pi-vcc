@@ -393,6 +393,31 @@ Supported languages: TypeScript/JavaScript (`export function/class/type/interfac
 
 Modified files appear first, read files second. Entries are capped at 8 signatures per file and 12 files total.
 
+## Pi Roam face
+
+The same engine runs on [Pi Roam](https://pi.dev) as a plugin: a `beforeCompact`
+hook places a deterministic summary where Pi Roam would otherwise call an LLM
+summarizer. Install it from this repository's folder:
+
+```
+pi-roam plugin install <this repository>
+```
+
+- The plugin lives in `pi-roam/`, listed in this repository's `chord` plugins, so
+  the engine stays one source of truth for both faces. The pi extension, its
+  commands and its settings are untouched by it.
+- `beforeCompact` is first-decision-wins: a compaction plugin installed earlier
+  keeps its decision, and this one then never runs.
+- A `/compact` that carries instructions is left to Pi Roam's own summarizer on
+  purpose — the engine cannot honor arbitrary instructions, and that summarizer can.
+- Where the engine cannot do the job well — a range shorter than three messages,
+  nothing that survives noise filtering, a message it cannot read — the plugin
+  abstains, giving no decision at all. That is what lets Pi Roam's own summarizer
+  run; answering `{ kind: "decline" }` would instead end the compaction with no
+  summary, so the conversation would stay uncompacted.
+- Its tests run under `node --test` from `pi-roam/` (`npm test` there), not under
+  bun.
+
 ## Recall (Lossless History)
 
 Pi's default compaction discards old messages permanently. After compaction, the agent only sees the summary.

@@ -1,0 +1,7 @@
+{
+	"extends": "@earendil-works/p4/tsconfig.plugin.json",
+	"compilerOptions": {
+		"verbatimModuleSyntax": false
+	},
+	"include": ["*.ts", "test/*.ts"]
+}
